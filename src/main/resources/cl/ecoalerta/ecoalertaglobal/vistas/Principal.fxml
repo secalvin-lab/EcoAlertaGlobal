@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="550.0" prefWidth="920.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.ecoalerta.ecoalertaglobal.controlador.PrincipalController">
+    <top>
+        <VBox spacing="10.0">
+            <padding><Insets top="15" right="15" bottom="10" left="15"/></padding>
+            <Label text="EcoAlertaGlobal - Observatorio de Extinción y Delitos Ambientales" styleClass="label-titulo"/>
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" promptText="Bitácora, especie o inspector..." prefWidth="280.0"/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="200.0"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tblRegistros">
+            <BorderPane.margin><Insets top="0" right="15" bottom="10" left="15"/></BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="colBitacora" text="Bitácora" prefWidth="90.0"/>
+                <TableColumn fx:id="colTipo" text="Tipo de Caso" prefWidth="170.0"/>
+                <TableColumn fx:id="colEcorregion" text="Ecorregión" prefWidth="100.0"/>
+                <TableColumn fx:id="colEspecie" text="Especie / Ecosistema" prefWidth="170.0"/>
+                <TableColumn fx:id="colInspector" text="Inspector" prefWidth="150.0"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="115.0"/>
+                <TableColumn fx:id="colCosto" text="Costo Est. ($)" prefWidth="100.0"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="8.0">
+            <padding><Insets top="5" right="15" bottom="15" left="15"/></padding>
+            <HBox spacing="10.0">
+                <Button text="Nuevo Caso" onAction="#onNuevoCaso"/>
+                <Button text="Editar Seleccionado" onAction="#onEditarCaso"/>
+                <Button text="Avanzar Estado" onAction="#onAvanzarEstado"/>
+                <Button text="Eliminar Seleccionado" onAction="#onEliminarCaso" styleClass="btn-peligro"/>
+            </HBox>
+            <Label fx:id="lblIndicadores" text="Registros: 0 | Costo total: $0"/>
+        </VBox>
+    </bottom>
+</BorderPane>

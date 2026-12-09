@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12.0" prefWidth="520.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.ecoalerta.ecoalertaglobal.controlador.RegistroFormController">
+    <padding><Insets top="15" right="18" bottom="15" left="18"/></padding>
+
+    <Label text="Formulario de Registro de Impacto Antrópico" styleClass="label-titulo"/>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150" prefWidth="160"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="310"/>
+        </columnConstraints>
+
+        <Label text="Tipo de Caso:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" onAction="#onCambioTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Código Bitácora:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtBitacora" promptText="Ej: ECOS12, EC1234 o DEF12" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Código Ecorregión:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEcorregion" promptText="Ej: ECO-SUR-01" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Especie / Ecosistema:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEspecie" promptText="Ej: Huemul / Bosque Valdiviano" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Año Detección:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAnio" promptText="1950 - 2026" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Distancia (km):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDistancia" promptText="Ej: 12.5" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Inspector Ambiental:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <HBox spacing="6" GridPane.rowIndex="6" GridPane.columnIndex="1">
+            <ComboBox fx:id="cmbInspector" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="+ Nuevo" onAction="#onNuevoInspector"/>
+        </HBox>
+    </GridPane>
+
+    <Separator/>
+    <Label text="Datos específicos según tipo:" style="-fx-font-weight: bold;"/>
+
+    <!-- Tráfico y Caza Furtiva -->
+    <GridPane hgap="10" vgap="6">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150" prefWidth="160"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="310"/>
+        </columnConstraints>
+        <Label text="Biomasa afectada (kg):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtBiomasa" promptText="> 0 y hasta 1000" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Categoría amenaza:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbCategoria" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Deforestación y Extracción -->
+    <GridPane hgap="10" vgap="6">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150" prefWidth="160"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="310"/>
+        </columnConstraints>
+        <Label text="Superficie (ha):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtSuperficie" promptText="0.5 a 5000" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Actividad lucrativa:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbActividad" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Patrulla de Fiscalización -->
+    <GridPane hgap="10" vgap="6">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150" prefWidth="160"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="310"/>
+        </columnConstraints>
+        <Label text="Capacidad decomiso (kg):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCapacidad" promptText="> 0 y hasta 2500" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Agentes / Drones (1-4):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAgentes" promptText="1 a 4" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" styleClass="btn-peligro"/>
+        <Button text="Guardar Caso" onAction="#onGuardar"/>
+    </HBox>
+</VBox>
