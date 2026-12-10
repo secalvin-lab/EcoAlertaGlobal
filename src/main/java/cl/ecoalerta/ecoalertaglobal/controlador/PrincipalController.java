@@ -42,6 +42,7 @@ public class PrincipalController {
 
     @FXML
     public void initialize() {
+        tblRegistros.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         colBitacora.setCellValueFactory(new PropertyValueFactory<>("codigoBitacora"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipoCaso"));
         colEcorregion.setCellValueFactory(new PropertyValueFactory<>("codigoEcorregion"));
