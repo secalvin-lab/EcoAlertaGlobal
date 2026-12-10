@@ -1,6 +1,6 @@
 package cl.ecoalerta.ecoalertaglobal.controlador;
 
-import cl.ecoalerta.ecoalertaglobal.modelo.RegistroImpactoAntropico;
+import cl.ecoalerta.ecoalertaglobal.modelo.*;
 import cl.ecoalerta.ecoalertaglobal.persistencia.EcoAlertaRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.transformation.FilteredList;
@@ -85,10 +85,20 @@ public class PrincipalController {
     private void actualizarIndicadores() {
         int total = repository.getRegistrosObs().size();
         double sumaCostos = 0;
+        int patrullas = 0, deforestacion = 0, trafico = 0;
+
         for (RegistroImpactoAntropico r : repository.getRegistrosObs()) {
             sumaCostos += r.calcularCostoEstimado();
+            if (!r.estaFinalizado()) {
+                if (r instanceof PatrullaFiscalizacion) patrullas++;
+                else if (r instanceof DeforestacionExtraccion) deforestacion++;
+                else if (r instanceof TraficoCazaFurtiva) trafico++;
+            }
         }
-        lblIndicadores.setText(String.format("Registros: %d | Costo total estimado: $%,.0f", total, sumaCostos));
+        lblIndicadores.setText(String.format(
+                "Registros: %d | Costo total: $%,.0f | Activos R3 -> Patrullas: %d/3, Deforestación: %d/6, Tráfico: %d/10",
+                total, sumaCostos, patrullas, deforestacion, trafico
+        ));
     }
 
     @FXML
