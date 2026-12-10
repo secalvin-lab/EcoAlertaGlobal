@@ -21,7 +21,7 @@
     </top>
 
     <center>
-        <TableView fx:id="tblRegistros">
+        <TableView fx:id="tblRegistros" columnResizePolicy="CONSTRAINED_RESIZE_POLICY">
             <BorderPane.margin><Insets top="0" right="15" bottom="10" left="15"/></BorderPane.margin>
             <columns>
                 <TableColumn fx:id="colBitacora" text="Bitácora" prefWidth="90.0"/>
