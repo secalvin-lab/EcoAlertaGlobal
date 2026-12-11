@@ -16,7 +16,10 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Optional;
-
+/**
+ * Controlador de la vista principal. Gestiona la tabla de registros, filtros
+ * en tiempo real, indicadores R3 y las acciones CRUD sobre los casos.
+ */
 public class PrincipalController {
 
     @FXML private TextField txtBuscar;

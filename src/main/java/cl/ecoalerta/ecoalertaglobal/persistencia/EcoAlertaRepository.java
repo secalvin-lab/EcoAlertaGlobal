@@ -4,7 +4,10 @@ import cl.ecoalerta.ecoalertaglobal.modelo.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import java.sql.SQLException;
-
+/**
+ * Repositorio central que coordina los DAOs MySQL con las listas observables
+ * de JavaFX y valida las reglas de negocio R2, R3 y unicidad de bitácora.
+ */
 public class EcoAlertaRepository {
     private final IInspectorDAO inspectorDAO;
     private final IRegistroDAO registroDAO;
