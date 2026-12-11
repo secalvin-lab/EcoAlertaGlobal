@@ -1,7 +1,11 @@
 package cl.ecoalerta.ecoalertaglobal.modelo;
 
 import java.time.Year;
-
+/**
+ * Clase base abstracta para los casos ambientales de EcoAlertaGlobal.
+ * Centraliza los atributos comunes, validaciones generales y la sobrecarga
+ * del cálculo de costo estimado.
+ */
 public abstract class RegistroImpactoAntropico implements ICalculable {
     private String codigoBitacora;
     private String codigoEcorregion;
